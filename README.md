@@ -9,7 +9,6 @@ This repository provides a ready-to-use Docker setup for running [Moodle](https:
 - Supports persistent data using Docker volumes
 - Easy setup and teardown using Docker Compose
 - Compatible with Moodle versions 4.x
-- Preconfigured with Shibboleth auth
 
 ## Requirements
 
@@ -31,7 +30,6 @@ This will start:
 * Moodle on port 8080
 * MariaDB database
 * Redis
-* Shibd
 
 Check the logs to confirm everything is running:
 ```bash
