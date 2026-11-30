@@ -125,19 +125,11 @@ RUN rm -f /var/www/html/filter/mermaid/filter.php
 
 RUN chown -R www-data /var/www/html
 
-# Installing odbc for shib sp
-COPY mariadb-connector /usr/
-RUN apt-get update && \
-    apt-get -y install unixodbc odbcinst libapache2-mod-shib gettext && \
-    cd /usr && \
-    echo "[MariaDB]" > MariaDB_odbc_driver_template.ini && \
-    echo "Description = MariaDB Connector/ODBC v.3.1" >> MariaDB_odbc_driver_template.ini && \
-    echo "Driver = /usr/lib/libmaodbc.so" >> MariaDB_odbc_driver_template.ini && \
-    odbcinst -i -d -f MariaDB_odbc_driver_template.ini
+# Shibboleth is retired (login moved to Keycloak/auth_oidc, 2026-11-17).
+# Remove the core auth_shibboleth plugin so it can't be re-enabled; without
+# this, upgrade.php would reinstall it.
+RUN rm -rf /var/www/html/auth/shibboleth
 
-COPY shibboleth2.xml-template /etc/shibboleth/
-COPY moodle-shib.conf /etc/apache2/conf-enabled/
-COPY docker-entrypoint.d/* /docker-entrypoint.d/
 COPY 000-default.conf /etc/apache2/sites-available/
 
 # Update language menu
@@ -147,5 +139,3 @@ RUN sed -i.bak '/public function lang_menu/ i\ public function get_language() {r
 RUN sed -i 's|echo $adminrenderer->warn_if_not_registered();|//echo $adminrenderer->warn_if_not_registered();|g' /var/www/html/admin/search.php
 
 RUN sleep 3 && echo "\$THEME->removedprimarynavitems = ['courses'];" >> /var/www/html/theme/maker/config.php
-
-RUN chmod -R 755 /docker-entrypoint.d/
