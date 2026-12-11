@@ -23,6 +23,11 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     # Runtime tools used by Moodle / entrypoint at runtime — kept in final image.
     apt-get install -y --no-install-recommends \
         graphviz aspell ghostscript sudo netcat-traditional unzip; \
+    # Apache comes preinstalled in php:*-apache and is not refreshed by the
+    # installs above; upgrade it so Debian security fixes land without waiting
+    # for a new php base image (e.g. 2.4.72-1~deb13u1, Dec 2026 httpd CVEs).
+    apt-get install -y --no-install-recommends --only-upgrade \
+        apache2 apache2-bin apache2-data apache2-utils; \
     # Snapshot manual-mark BEFORE installing -dev packages so they're preserved.
     savedAptMark="$(apt-mark showmanual)"; \
     apt-get install -y --no-install-recommends \
