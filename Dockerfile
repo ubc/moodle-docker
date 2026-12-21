@@ -106,36 +106,4 @@ RUN rm -rf /var/www/html/theme/maker/plugins/flexslider/node_modules \
            /var/www/html/theme/maker/plugins/flexslider/bower_components \
            /var/www/html/theme/maker/plugins/flexslider/demo
 
-# Removing old favicon
-RUN cd /var/www/html/theme/maker/pix/ && rm favicon.ico
-
-# Adding customizations to plugins
-COPY customizations/themes/maker/fonts /var/www/html/theme/maker/fonts
-COPY customizations/themes/maker/maker-header.mustache /var/www/html/theme/maker/templates/header.mustache
-COPY customizations/themes/maker/icons/mod/ /var/www/html/theme/maker/pix_plugins/mod
-COPY customizations/themes/maker/icons/core/f/ /var/www/html/pix/f/
-COPY customizations/themes/boost/boost-language_menu.mustache /var/www/html/theme/boost/templates/language_menu.mustache
-COPY customizations/certificate/certificate.php /var/www/html/mod/certificate/type/letter_non_embedded/
-COPY customizations/themes/maker/favicon.ico /var/www/html/theme/maker/pix/
-COPY customizations/mergeuser/config.local.php /var/www/html/admin/tool/mergeusers/config/
-
-# Fix filter_mermaid using deprecated filter.php class naming (MDL-82427)
-COPY customizations/mermaid/text_filter.php /var/www/html/filter/mermaid/classes/text_filter.php
-RUN rm -f /var/www/html/filter/mermaid/filter.php
-
 RUN chown -R www-data /var/www/html
-
-# Shibboleth is retired (login moved to Keycloak/auth_oidc, 2026-11-17).
-# Remove the core auth_shibboleth plugin so it can't be re-enabled; without
-# this, upgrade.php would reinstall it.
-RUN rm -rf /var/www/html/auth/shibboleth
-
-COPY 000-default.conf /etc/apache2/sites-available/
-
-# Update language menu
-RUN sed -i.bak '/public function lang_menu/ i\ public function get_language() {return current_language();}\n' /var/www/html/lib/outputrenderers.php
-
-# Supress "your site not registered" message
-RUN sed -i 's|echo $adminrenderer->warn_if_not_registered();|//echo $adminrenderer->warn_if_not_registered();|g' /var/www/html/admin/search.php
-
-RUN sleep 3 && echo "\$THEME->removedprimarynavitems = ['courses'];" >> /var/www/html/theme/maker/config.php

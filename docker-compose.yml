@@ -11,7 +11,7 @@ services:
     ports:
       - 3306:3306
   web:
-    image: lthub/moodle:medicine
+    image: lthub/moodle:medicine-migration
     build: .
     ports:
       - 8080:80
