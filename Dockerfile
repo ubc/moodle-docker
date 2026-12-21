@@ -1,4 +1,4 @@
-FROM lthub/moodle:4.5.16-1
+FROM lthub/moodle:4.5.17
 LABEL maintainer="Tyler Cinkant <tyler.cinkant@ubc.ca>"
 
 # Fetching and unzipping all plugins
