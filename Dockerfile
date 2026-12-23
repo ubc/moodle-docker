@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM ghcr.io/ubc/php:8.3.38-apache
+FROM php:8.3.38-apache
 LABEL maintainer="Tyler Cinkant <tyler.cinkant@ubc.ca>"
 
 ENV UPLOAD_MAX_FILESIZE=20M
